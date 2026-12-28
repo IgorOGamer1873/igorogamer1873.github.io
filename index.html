@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IgorOGamer1873</title>
+<meta name="description" content="Creator of Igor's Box and The Past Echoes. Minecraft projects, open source, from Brazil.">
+<meta property="og:title" content="IgorOGamer1873">
+<meta property="og:description" content="Creator of Igor's Box and The Past Echoes. Minecraft projects, open source, from Brazil.">
+<meta property="og:image" content="https://igorogamer1873.github.io/img/og.png">
+<meta property="og:url" content="https://igorogamer1873.github.io/">
+<meta name="theme-color" content="#c4202e">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#c4202e;--deep:#4a0a12;--night:#170c0e;--gold:#ffd166;--ink:#fff1f0;--void:#1a1233;--echo:#8d5cf0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pixelify Sans",Rubik,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0 0 18px;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,64px)}h2{font-size:clamp(30px,4vw,42px)}
+p{margin:0 0 16px;max-width:62ch}
+a{color:var(--gold)}
+button{font:600 15px Rubik,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.top{background:var(--red);overflow:hidden}
+.top :focus-visible{outline-color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:16px max(5vw,18px)}
+nav b{margin-right:auto;font:600 24px "Pixelify Sans",Rubik,sans-serif}
+nav a{color:var(--ink);text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.lang{min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:6px;background:transparent}.lang:hover{background:var(--deep)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:32px;padding:24px max(5vw,18px) 64px;max-width:1320px;margin:auto}
+.hero p{font-size:20px;max-width:46ch}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.go a{padding:13px 22px;border-radius:6px;font-weight:600;text-decoration:none;background:var(--gold);color:#2c0509}
+.go a+a{background:var(--deep);color:var(--ink)}
+.go a:hover{filter:brightness(1.1)}
+/* the skin: boxes made of HTML, --s = size of one skin pixel */
+.stage{--s:12px;display:grid;justify-items:center;gap:22px}
+.skin{position:relative;width:calc(var(--s)*28);height:calc(var(--s)*37);perspective:1500px;cursor:grab;touch-action:pan-y;user-select:none}
+.skin:active{cursor:grabbing}
+.skin::before{content:"";position:absolute;inset:calc(var(--s)*8) 0 0;background:var(--gold);border-radius:8px;box-shadow:14px 14px 0 var(--deep)}
+.man,.box,.box i{position:absolute;transform-style:preserve-3d}
+.man{left:50%;top:calc(var(--s)*17);width:0;height:0}
+.box i{background:url(img/skin.png) 0 0/calc(var(--s)*64) calc(var(--s)*64) no-repeat;image-rendering:pixelated}
+.turn{min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--deep)}.turn:hover{filter:brightness(1.3)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.row>img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:14px 14px 0 var(--deep)}
+.tpe{background:var(--void)}
+.tpe .row{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.relics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.relics button{aspect-ratio:1;padding:16%;border:3px solid transparent;border-radius:6px;background:#2a1e4d}
+.relics button:hover{background:#3a2a69}
+.relics button[aria-pressed=true]{border-color:var(--gold);background:#3a2a69}
+.relics img{width:100%;height:100%;display:block;object-fit:contain;image-rendering:pixelated}
+.tip{margin-top:12px;padding:14px 18px;border-radius:6px;background:#0f0a20;border:2px solid var(--echo);min-height:92px}
+.tip b{display:block;color:var(--gold)}
+.fus .row{grid-template-columns:auto minmax(0,1fr)}
+.fus .row>img{width:clamp(120px,18vw,210px);box-shadow:none}
+.about{background:var(--deep)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px)}
+.next{margin-top:44px}
+.nums{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px 24px;margin:0}
+.nums dt{font:600 56px/1 "Pixelify Sans",Rubik,sans-serif;color:var(--gold)}.nums dd{margin:0}
+.find{background:var(--gold);color:#2c0509}
+.find :focus-visible{outline-color:#2c0509}
+.find ul{list-style:none;margin:28px 0 0;padding:0}
+.find li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 10em;gap:4px 24px;align-items:center;padding:20px 0;border-top:3px solid #2c0509;color:inherit;text-decoration:none}
+.find li:last-child a{border-bottom:3px solid #2c0509}
+.find li b{font:600 clamp(28px,4vw,42px)/1.1 "Pixelify Sans",Rubik,sans-serif}
+.find li a:hover b{text-decoration:underline;text-decoration-thickness:3px}
+.find li i{font-style:normal;font-weight:600}
+footer{padding:36px max(5vw,18px);font-size:15px}
+@media(max-width:760px){
+.hero,.row,.tpe .row,.fus .row,.two{grid-template-columns:minmax(0,1fr)}
+.stage{--s:9px}.row>img{box-shadow:8px 8px 0 var(--deep)}
+.find li a{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+<nav aria-label="Main" data-ta="aria-label:navlabel"><b>1873</b><a href="#projects" data-t="nav1">Projects</a><a href="#about" data-t="nav2">About</a><a href="#find" data-t="nav3">Find me</a><button type="button" class="lang" id="lang" lang="pt-BR">Português</button></nav>
+<div class="hero">
+<div>
+<h1>IgorOGamer1873</h1>
+<p data-t="hero">I'm the creator of Igor's Box and The Past Echoes. I make things for Minecraft, from Brazil, and leave the code open for anyone.</p>
+<div class="go"><a href="#projects" data-t="go1">See my projects</a><a href="https://discord.gg/gcQgTvEt7f" data-t="go2">Join the Discord</a></div>
+</div>
+<div class="stage">
+<div class="skin" id="skin" role="img" aria-label="Igor's Minecraft skin in 3D: black hood, red and black clothes, a redstone on the chest and 1873 on the back" data-ta="aria-label:skin"><div class="man" id="man"></div></div>
+<button type="button" class="turn" id="turn" data-t="turn">Turn around</button>
+</div>
+</div>
+</header>
+<main>
+<section class="band" id="projects"><div class="in">
+<div class="row"><div><h2>Igor's Box</h2><div data-t="p1"><p>My Minecraft toolbox: a Java launcher, a datapack editor and a server manager in one app, for Linux and Windows.</p><p>It also finds lost items in your worlds, sets up performance mods and lets friends join your server with a code.</p></div>
+<div class="go"><a href="https://igorogamer1873.github.io/igorsbox/" data-t="p1a">Visit the site</a><a href="https://github.com/IgorOGamer1873/igorsbox" data-t="code">See the code</a></div></div>
+<img src="img/igorsbox.webp" width="1100" height="640" alt="The Igor's Box launcher with four Minecraft instances" data-ta="alt:i1"></div>
+</div></section>
+<section class="band tpe"><div class="in row">
+<div><h2>The Past Echoes</h2><div data-t="p2"><p>My own Minecraft server, still in development. The datapack and resource pack are already out: relics with powers, bosses, a new dimension called the Abyss and a story you discover by playing.</p><p>There are 12 relics, and 11 of them evolve when you pass the right trial. Pick one to see what it does.</p></div>
+<div class="go"><a href="https://github.com/IgorOGamer1873/The-Past-Echoes-Datapack-e-Resourcepack/releases/latest" data-t="p2a">Download</a><a href="https://github.com/IgorOGamer1873/The-Past-Echoes-Datapack-e-Resourcepack" data-t="code2">See the code</a></div></div>
+<div><div class="relics" id="relics"></div><div class="tip" aria-live="polite"><b id="rname"></b><span id="rtext"></span></div></div>
+</div></section>
+<section class="band fus"><div class="in row">
+<img src="img/fusion.png" width="512" height="512" alt="Fusion logo: an orange square and a blue square overlapping, white where they meet" data-ta="alt:i3" loading="lazy">
+<div><h2>Fusion</h2><div data-t="p3"><p>Minecraft Java 26.4.1 in Rust, with its own settings and built-in mods. It is based on <a href="https://github.com/horizon-rust/horizon">Horizon</a> and opens through Igor's Box. Still experimental, and only for Linux for now.</p></div>
+<div class="go"><a href="https://github.com/IgorOGamer1873/fusion" data-t="code3">See the code</a></div></div>
+</div></section>
+<section class="band about" id="about"><div class="in two">
+<div><h2 data-t="a1">About me</h2>
+<div data-t="a2"><p>I'm Brazilian, I play Minecraft and Blox Fruits, and I have a YouTube channel called Igor O Gamer. At some point playing wasn't enough and I started making my own tools, items and bosses.</p><p>I build my projects with help from AI, and I publish them as free software. Long live open source!</p></div>
+<h2 class="next">Linux</h2>
+<div data-t="x1"><p>I started using Linux on June 7, 2026, and went straight to Arch. It's still the distro I use today, and my favorite.</p><p>I've also used Fedora, Debian, Ubuntu, NixOS and Bazzite. The ones I like most are Arch and NixOS.</p></div></div>
+<div><h2 data-t="n0">Why 1873?</h2>
+<div data-t="n1"><p>It's two numbers I like, side by side. It's on the back of my skin too: turn it around up there.</p></div>
+<dl class="nums"><dt>18</dt><dd data-t="n2">It's 9 + 9, and backwards it's 81, which is 9 × 9. Put a 9 in the middle and it still works: 198 is 99 + 99, and 891 is 99 × 9. Then 1998 and 8991, and so on forever.</dd>
+<dt>73</dt><dd data-t="n3">It's the 21st prime, and 7 × 3 = 21. Backwards it's 37, the 12th prime, and 12 is 21 backwards. In binary it's 1001001, the same in both directions.</dd></dl></div>
+</div></section>
+<section class="band find" id="find"><div class="in">
+<h2 data-t="f0">Find me</h2>
+<ul>
+<li><a href="https://www.youtube.com/@IgorOGamer1873"><b>YouTube</b><span data-t="f1">Igor O Gamer: Minecraft, Blox Fruits and more</span><i>@IgorOGamer1873</i></a></li>
+<li><a href="https://discord.gg/gcQgTvEt7f"><b>Discord</b><span data-t="f2">Turminha Do Igor O Gamer, my server</span><i data-t="f2b">Join</i></a></li>
+<li><a href="https://github.com/IgorOGamer1873"><b>GitHub</b><span data-t="f3">The code of all these projects</span><i>IgorOGamer1873</i></a></li>
+</ul>
+</div></section>
+</main>
+<footer data-t="foot">Made by IgorOGamer1873. Unofficial projects, not affiliated with Mojang or Microsoft. Minecraft is a trademark of Microsoft.</footer>
+<script>
+const PT = {
+  navlabel: "Principal", nav1: "Projetos", nav2: "Sobre", nav3: "Me encontra",
+  hero: "Sou o criador da Igor's Box e do The Past Echoes. Faço coisas para Minecraft, direto do Brasil, e deixo o código aberto para todo mundo.",
+  go1: "Ver meus projetos", go2: "Entrar no Discord", turn: "Virar",
+  skin: "A skin de Minecraft do Igor em 3D: capuz preto, roupa vermelha e preta, uma redstone no peito e 1873 nas costas",
+  p1: "<p>Minha caixa de ferramentas de Minecraft: um launcher de Java, um editor de datapacks e um gerenciador de servidores num app só, para Linux e Windows.</p><p>Ela também acha itens perdidos nos teus mundos, instala mods de desempenho e deixa os amigos entrarem no teu servidor com um código.</p>",
+  p1a: "Abrir o site", code: "Ver o código", code2: "Ver o código", code3: "Ver o código",
+  i1: "O launcher da Igor's Box com quatro instâncias de Minecraft",
+  p2: "<p>Meu próprio servidor de Minecraft, ainda em desenvolvimento. O datapack e o resource pack já saíram: relíquias com poderes, bosses, uma dimensão nova chamada Abismo e uma história para descobrir jogando.</p><p>São 12 relíquias, e 11 delas evoluem quando você cumpre a prova certa. Escolhe uma para ver o que ela faz.</p>",
+  p2a: "Baixar",
+  i3: "Logo do Fusion: um quadrado laranja e um azul se cruzando, branco onde se encontram",
+  p3: "<p>O Minecraft Java 26.4.1 em Rust, com configurações próprias e mods embutidos. É baseado no <a href=\"https://github.com/horizon-rust/horizon\">Horizon</a> e abre pela Igor's Box. Ainda é experimental e, por enquanto, só para Linux.</p>",
+  a1: "Sobre mim",
+  a2: "<p>Sou brasileiro, jogo Minecraft e Blox Fruits e tenho um canal no YouTube chamado Igor O Gamer. Uma hora só jogar não bastava, e comecei a fazer minhas próprias ferramentas, itens e bosses.</p><p>Faço meus projetos com ajuda de IA e publico tudo como software livre. Vida longa ao código aberto!</p>",
+  x1: "<p>Comecei a usar Linux no dia 7 de junho de 2026, e já fui direto para o Arch. É a distro que uso até hoje, e a minha favorita.</p><p>Também já usei Fedora, Debian, Ubuntu, NixOS e Bazzite. As que mais gosto são Arch e NixOS.</p>",
+  n0: "Por que 1873?",
+  n1: "<p>São dois números que eu curto, lado a lado. Ele também está nas costas da minha skin: vira ela ali em cima.</p>",
+  n2: "É 9 + 9, e invertido dá 81, que é 9 × 9. Coloca um 9 no meio e continua funcionando: 198 é 99 + 99, e 891 é 99 × 9. Depois vêm 1998 e 8991, e assim infinitamente.",
+  n3: "É o 21º primo, e 7 × 3 = 21. Invertido dá 37, o 12º primo, e 12 é o 21 invertido. Em binário é 1001001, igual nos dois sentidos.",
+  f0: "Me encontra", f1: "Igor O Gamer: Minecraft, Blox Fruits e mais", f2: "Turminha Do Igor O Gamer, meu servidor", f2b: "Entrar", f3: "O código de todos esses projetos",
+  foot: "Feito por IgorOGamer1873. Projetos não oficiais, sem ligação com a Mojang ou a Microsoft. Minecraft é marca da Microsoft.",
+  desc: "Criador da Igor's Box e do The Past Echoes. Projetos de Minecraft, código aberto, direto do Brasil.",
+};
+// file, English name and effect, Portuguese name and effect
+const RELICS = [
+  ["machado_hastor", "Hastor's Battle Axe", "Strength I while you hold it, but your maximum health drops to 6 hearts.", "Machado de Batalha do Hastor", "Força I na mão, mas tua vida máxima cai para 6 corações."],
+  ["espada_vampiro", "Vampire's Sword", "Steals health every 3 hits.", "Espada do Vampiro", "Rouba vida a cada 3 golpes."],
+  ["totem_lobisomem", "Werewolf Totem", "Stronger at night, weaker by day.", "Totem do Lobisomem", "Mais forte de noite, mais fraco de dia."],
+  ["membrana_espectral", "Spectral Membrane", "Makes you invisible for 60 seconds.", "Membrana Espectral", "Te deixa invisível por 60 segundos."],
+  ["espada_guloso", "Glutton's Sword", "Fills your hunger every 6 hits.", "Espada do Guloso", "Sacia tua fome a cada 6 golpes."],
+  ["pe_bonnir", "Bonnir's Foot", "Speed, super jump and haste.", "Pé de Bonnir", "Velocidade, super pulo e pressa."],
+  ["grito_ferrun", "Ferrun's Scream", "Resistance III for 10 seconds.", "Grito de Ferrun", "Resistência III por 10 segundos."],
+  ["bio_catalisador", "Bio-Catalyst", "Steals the power of anyone nearby holding certain relics.", "Bio-Catalisador", "Rouba o poder de quem segura certas relíquias por perto."],
+  ["furia_zeus", "Fury of Zeus", "Calls down lightning every 3 uses.", "Fúria de Zeus", "Invoca um raio a cada 3 usos."],
+  ["chip_mestre", "Master Chip", "A scan that reveals, slows and blinds.", "Chip-Mestre", "Uma varredura que revela, deixa lento e cega."],
+  ["varinha_inferno", "Hell Wand", "Fire, knockback and fire resistance.", "Varinha do Inferno", "Fogo, repulsão e resistência ao fogo."],
+  ["coracao_aeralin", "Heart of Aeralin", "Almost constant regeneration.", "Coração de Aeralin", "Regeneração quase constante."],
+];
+const $ = id => document.getElementById(id);
+const EN = {};
+const descTag = document.querySelector('meta[name="description"]');
+EN.desc = descTag.content;
+let lang = "en", relic = 0;
+
+const relicButtons = RELICS.map(([file], i) => {
+  const b = document.createElement("button"), img = new Image();
+  b.type = "button"; img.src = `img/reliquias/${file}.png`; img.alt = "";
+  b.onclick = () => { relic = i; showRelic(); };
+  b.append(img); $("relics").append(b);
+  return b;
+});
+function showRelic() {
+  const at = lang === "pt" ? 3 : 1;
+  relicButtons.forEach((b, i) => { b.setAttribute("aria-label", RELICS[i][at]); b.setAttribute("aria-pressed", i === relic); });
+  $("rname").textContent = RELICS[relic][at];
+  $("rtext").textContent = RELICS[relic][at + 1];
+}
+
+function setLang(l) {
+  lang = l === "pt" ? "pt" : "en";
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  for (const el of document.querySelectorAll("[data-t]")) {
+    const k = el.dataset.t;
+    if (!(k in EN)) EN[k] = el.innerHTML;
+    el.innerHTML = lang === "pt" ? PT[k] : EN[k];
+  }
+  for (const el of document.querySelectorAll("[data-ta]")) {
+    const [attr, k] = el.dataset.ta.split(":");
+    if (!(k in EN)) EN[k] = el.getAttribute(attr);
+    el.setAttribute(attr, lang === "pt" ? PT[k] : EN[k]);
+  }
+  descTag.content = lang === "pt" ? PT.desc : EN.desc;
+  const sw = $("lang");
+  sw.textContent = lang === "pt" ? "English" : "Português";
+  sw.lang = lang === "pt" ? "en" : "pt-BR";
+  sw.setAttribute("aria-label", lang === "pt" ? "Switch the site to English" : "Mudar o site para português");
+  showRelic();
+}
+$("lang").onclick = () => {
+  setLang(lang === "pt" ? "en" : "pt");
+  try { localStorage.setItem("igor-lang", lang); } catch {}
+};
+let saved = new URLSearchParams(location.search).get("lang");
+if (!saved) try { saved = localStorage.getItem("igor-lang"); } catch {}
+setLang(saved);
+
+// ---- 3D skin ----
+const px = n => `calc(var(--s)*${n})`;
+// centre x, y; size w, h, d; place of the texture u, v; how much the outer layer grows
+function box(x, y, w, h, d, u, v, grow) {
+  const b = document.createElement("div");
+  b.className = "box";
+  b.style.transform = `translate3d(${px(x)},${px(y)},0) scale3d(${1 + 2 * grow / w},${1 + 2 * grow / h},${1 + 2 * grow / d})`;
+  const face = (fw, fh, fu, fv, turn, out, light, end = "") => {
+    const f = document.createElement("i");
+    f.style.cssText = `width:${px(fw)};height:${px(fh)};left:${px(-fw / 2)};top:${px(-fh / 2)};background-position:${px(-fu)} ${px(-fv)};filter:brightness(${light});transform:${turn} translateZ(${px(out)}) ${end}`;
+    b.append(f);
+  };
+  face(w, h, u + d, v + d, "", d / 2, 1);
+  face(w, h, u + 2 * d + w, v + d, "rotateY(180deg)", d / 2, 1);
+  face(d, h, u, v + d, "rotateY(-90deg)", w / 2, .8);
+  face(d, h, u + d + w, v + d, "rotateY(90deg)", w / 2, .8);
+  face(w, d, u + d, v, "rotateX(90deg)", h / 2, 1.15);
+  face(w, d, u + d + w, v, "rotateX(-90deg)", h / 2, .6, "scaleY(-1)");
+  $("man").append(b);
+}
+for (const [x, y, w, h, d, u, v, u2, v2, grow] of [
+  [0, -10, 8, 8, 8, 0, 0, 32, 0, .5], [0, 0, 8, 12, 4, 16, 16, 16, 32, .25],
+  [-6, 0, 4, 12, 4, 40, 16, 40, 32, .25], [6, 0, 4, 12, 4, 32, 48, 48, 48, .25],
+  [-2, 12, 4, 12, 4, 0, 16, 0, 32, .25], [2, 12, 4, 12, 4, 16, 48, 0, 48, .25],
+]) { box(x, y, w, h, d, u, v, 0); box(x, y, w, h, d, u2, v2, grow); }
+
+const still = matchMedia("(prefers-reduced-motion:reduce)");
+let angle = -28, goal = -28, drag = null, frame = 0;
+function draw() {
+  frame = 0;
+  angle = still.matches || drag ? goal : angle + (goal - angle) * .12;
+  if (Math.abs(goal - angle) < .1) angle = goal; else frame = requestAnimationFrame(draw);
+  $("man").style.transform = `rotateX(-10deg) rotateY(${angle}deg)`;
+}
+const turnTo = a => { goal = a; frame ||= requestAnimationFrame(draw); };
+$("turn").onclick = () => turnTo(goal + 180);
+$("skin").onpointerdown = e => { drag = { x: e.clientX, from: goal }; $("skin").setPointerCapture(e.pointerId); };
+$("skin").onpointermove = e => { if (drag) turnTo(drag.from + (e.clientX - drag.x) * .6); };
+$("skin").onpointerup = $("skin").onpointercancel = () => { drag = null; };
+draw();
+</script>
+</body>
+</html>
